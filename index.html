@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corehold — Own the system your business runs on</title>
+  <meta name="description" content="Corehold is a Dubai studio for businesses that would rather own the system they run on than rent it. Audit, roadmap, build, handover — and you keep everything.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="canonical" href="https://www.corehold.systems/">
+  <meta property="og:title" content="Corehold — Own the system your business runs on">
+  <meta property="og:description" content="Most businesses are tenants in their own operation. We make owners. Audit · Roadmap · Build · Handover — no licences, no lock-in, no landlord.">
+  <meta property="og:url" content="https://www.corehold.systems/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.corehold.systems/assets/og.png">
+  <meta name="theme-color" content="#F1EADB">
+  <link rel="preload" href="assets/fonts/fraunces-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/spline-sans-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/main.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ==================== HEADER ==================== -->
+<header class="site-head" id="siteHead">
+  <a class="brand" href="#top" data-cursor aria-label="Corehold — back to top">
+    <svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+      <path d="M46 19.5 H19.5 V46" stroke="currentColor" stroke-width="6.5" class="mk-br"/>
+      <rect x="37" y="37" width="22" height="22" class="mk-sq"/>
+      <path d="M50 76.5 H76.5 V50" stroke="currentColor" stroke-width="6.5" class="mk-br"/>
+    </svg>
+    <span class="name">Corehold</span>
+  </a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="#tenancy" data-cursor>The Problem</a>
+    <a href="#method" data-cursor>The Method</a>
+    <a href="#deed" data-cursor>The Deed</a>
+    <a href="#door" class="go" data-cursor data-label="START">Start</a>
+  </nav>
+</header>
+
+<!-- ==================== SPINE ==================== -->
+<div class="spine" aria-hidden="true">
+  <div class="track"></div>
+  <div class="fill" id="spineFill"></div>
+  <div class="marks" id="spineMarks"></div>
+</div>
+
+<!-- ==================== CURSOR ==================== -->
+<div class="reticle" id="reticle" aria-hidden="true">
+  <span class="x"></span><span class="y"></span><span class="dot"></span>
+  <span class="br"></span>
+  <span class="coords" id="coords">E 0000 · N 0000</span>
+</div>
+
+<!-- ==================== INK LAYER ==================== -->
+<canvas id="inkCanvas" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="pourRough" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.011 0.06" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="30"/>
+  </filter>
+</svg>
+
+<!-- ==================== THE SEAL ==================== -->
+<div id="seal" aria-hidden="true">
+  <svg viewBox="0 0 120 120" fill="none">
+    <circle cx="60" cy="60" r="57" stroke="currentColor" stroke-width="1.2"/>
+    <circle cx="60" cy="60" r="33" stroke="currentColor" stroke-width="0.8" opacity=".5"/>
+    <defs><path id="sealArc" d="M60 60 m -45 0 a 45 45 0 1 1 90 0 a 45 45 0 1 1 -90 0"/></defs>
+    <text class="seal-t"><textPath href="#sealArc">COREHOLD · DUBAI · OWNED NOT RENTED ·</textPath></text>
+    <g class="seal-mark">
+      <path d="M64 44.5 H49.5 V59" stroke="currentColor" stroke-width="3.4"/>
+      <rect x="55" y="55" width="10" height="10" fill="currentColor"/>
+      <path d="M56 75.5 H70.5 V61" stroke="currentColor" stroke-width="3.4"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ==================== THE METER ==================== -->
+<div id="meter" class="label" aria-hidden="true">THIS VISIT — RENTED · <span id="meterTime">00:00</span></div>
+
+<main id="main">
+
+  <!-- ========== CH 00 · ARRIVAL ========== -->
+  <section class="arrival wrap" id="top" data-chapter="00" data-spine="arrival">
+    <div class="hero-mark" aria-hidden="true">
+      <svg viewBox="0 0 96 96" fill="none">
+        <path class="pm" d="M46 19.5 H19.5 V46"/>
+        <rect class="pm-sq" x="37" y="37" width="22" height="22"/>
+        <path class="pm" d="M50 76.5 H76.5 V50"/>
+      </svg>
+    </div>
+    <p class="label eyebrow">
+      <span class="line"><span>Corehold — a studio for owners &nbsp;·&nbsp; Dubai / worldwide</span></span>
+    </p>
+    <h1>
+      <span class="line"><span>Most businesses are tenants</span></span>
+      <span class="line"><span>in their own operation.</span></span>
+      <span class="line beat2"><span>We make <em>owners.</em></span></span>
+    </h1>
+    <p class="sub fade">We audit how your business actually runs, draft the roadmap it deserves,
+      build exactly what solves the problem — and hand you the keys to all of it.</p>
+    <div class="groundline" aria-hidden="true"></div>
+    <div class="cue fade" aria-hidden="true">
+      <span class="tick"></span>
+      <span class="label">Scroll — the survey begins</span>
+    </div>
+    <p class="geo label fade">25.2048° N / 55.2708° E<br>EST. DUBAI · WORKS WORLDWIDE</p>
+  </section>
+
+  <!-- ========== CH 01 · THE TENANCY ========== -->
+  <section class="tenancy" id="tenancy" data-chapter="01" data-spine="tenancy">
+    <div class="stage wrap">
+      <div class="age-veil" aria-hidden="true"></div>
+      <div class="ink-pour" aria-hidden="true"></div>
+      <p class="label">CH 01 — The Tenancy</p>
+      <div class="t-grid">
+        <div>
+          <div class="t-head">
+            <h2>Count what you rent. It's more than you think.</h2>
+            <div class="t-size" role="group" aria-label="Size the ledger for your business">
+              <span class="label">Size it for:</span>
+              <button class="chip" data-f="0.55" data-cursor data-label="SMALL TEAM">Small team</button>
+              <button class="chip is-on" data-f="1" data-cursor data-label="GROWING FIRM">Growing firm</button>
+              <button class="chip" data-f="2.4" data-cursor data-label="AN OPERATION">An operation</button>
+            </div>
+          </div>
+          <div class="ledger" role="img" aria-label="A ledger of typical annual software rents, totalling around 72,600 dirhams per year">
+            <p class="l-title">What the business rents — annual</p>
+            <div class="row"><span>Website builder</span><span class="amt" data-base="4800">AED 4,800</span></div>
+            <div class="row"><span>CRM seats</span><span class="amt" data-base="21600">AED 21,600</span></div>
+            <div class="row"><span>Automation platform</span><span class="amt" data-base="9600">AED 9,600</span></div>
+            <div class="row"><span>AI assistant seats</span><span class="amt" data-base="14400">AED 14,400</span></div>
+            <div class="row"><span>Glue between the tools</span><span class="amt" data-base="6000">AED 6,000</span></div>
+            <div class="row"><span>Analytics</span><span class="amt" data-base="5400">AED 5,400</span></div>
+            <div class="row"><span>Email platform</span><span class="amt" data-base="7200">AED 7,200</span></div>
+            <div class="row"><span>Storage &amp; misc. seats</span><span class="amt" data-base="3600">AED 3,600</span></div>
+            <div class="total"><span>Rent, per year</span><span class="amt" id="annualTotal">AED 72,600</span></div>
+            <div class="renews" aria-hidden="true">
+              <span class="rn rn1">RENEWED</span>
+              <span class="rn rn2">RENEWED · +6%</span>
+              <span class="rn rn3">RENEWED · +9%</span>
+            </div>
+          </div>
+        </div>
+        <div class="decade">
+          <p class="label yr-label">Now let it renew</p>
+          <p class="yr"><span id="yearNum">01</span> <small>/ 10 YRS</small></p>
+          <p class="label paid-label">Paid out, owned nothing</p>
+          <p class="paid" id="paidNum">AED 72,600</p>
+          <p class="paid-sub fade" id="paidSub">— and the rent goes up at every renewal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== INK BAND · AFTERMATH + CH 02 ========== -->
+  <div class="ink-band" data-ink>
+    <section class="aftermath wrap" data-chapter="01b" data-spine="aftermath">
+      <div>
+        <h2 class="big">
+          <span class="line"><span>After ten years of paying,</span></span>
+          <span class="line"><span>you own <em>none of it.</em></span></span>
+        </h2>
+        <p class="after-note fade">Cancel any subscription tomorrow and see what's left.
+          The data sits in someone else's building. The workflow bends to someone else's roadmap.
+          That's not a stack. That's a tenancy.</p>
+      </div>
+    </section>
+
+    <section class="position wrap" id="position" data-chapter="02" data-spine="position">
+      <p class="label">CH 02 — The Position</p>
+      <h2>Rent is a cost. <em>Ownership is a position.</em></h2>
+      <figure class="chart-frame">
+        <svg viewBox="0 0 800 440" role="img" aria-label="Chart of cumulative spend over ten years: renting climbs forever; owning is paid once and flattens. The lines cross around year three.">
+          <!-- axes -->
+          <line x1="80" y1="40" x2="80" y2="368" stroke="rgba(239,231,213,.25)" stroke-width="1"/>
+          <line x1="80" y1="368" x2="736" y2="368" stroke="rgba(239,231,213,.25)" stroke-width="1"/>
+          <!-- year ticks -->
+          <g id="yearTicks" stroke="rgba(239,231,213,.25)"></g>
+          <text x="80" y="392" fill="#A6957A" font-size="11">YR 1</text>
+          <text x="690" y="392" fill="#A6957A" font-size="11">YR 10</text>
+          <text x="80" y="30" fill="#A6957A" font-size="11">CUMULATIVE SPEND</text>
+          <!-- renting -->
+          <path id="rentPath" d="M80,352 C190,285 470,215 716,64" fill="none"
+                stroke="#EFE7D5" stroke-width="1.6" stroke-dasharray="7 6"/>
+          <!-- owning -->
+          <path id="ownPath" d="M80,352 C100,290 122,262 184,254 C348,243 545,241 716,238" fill="none"
+                stroke="#D2622A" stroke-width="2.2"/>
+          <!-- crossover -->
+          <g id="crossover">
+            <circle cx="330" cy="250" r="5" fill="none" stroke="#D2622A" stroke-width="1.6"/>
+            <line x1="330" y1="255" x2="330" y2="368" stroke="#D2622A" stroke-width="1" stroke-dasharray="2 4" opacity=".7"/>
+            <text x="342" y="330" fill="#D2622A" font-size="11">YR 3 — THE CROSSOVER</text>
+          </g>
+          <!-- end labels -->
+          <text id="rentLabel" x="430" y="70" fill="#EFE7D5" font-size="11" opacity=".9">RENTING — AED 726,000 AND CLIMBING</text>
+          <text id="ownLabel" x="540" y="222" fill="#D2622A" font-size="11">OWNING — PAID ONCE. YOURS.</text>
+        </svg>
+        <figcaption class="chart-caption">
+          <span class="label">Fig. 02 — Two companies, same problem, ten years</span>
+          <span class="label">Renting keeps you level · owning compounds</span>
+        </figcaption>
+      </figure>
+      <p class="pull">Between two companies solving the same problem, the one that owns what it built
+        moves faster, spends less every passing year, and depends on no one.</p>
+    </section>
+    <div class="tear" aria-hidden="true"></div>
+  </div>
+
+  <!-- ========== CH 03 · THE METHOD ========== -->
+  <section class="method" id="method" data-chapter="03" data-spine="method">
+    <p class="label m-rail"><span id="shtNum">SHT 01</span> / 04 — THE METHOD</p>
+
+    <!-- Desktop: one pinned scene, one drawing that becomes the mark -->
+    <div class="m-stage">
+      <div class="ms-inner wrap">
+        <div class="ms-copy" id="msCopy">
+          <div class="ms-block is-on">
+            <p class="label mv">Movement I</p>
+            <h3>The Survey</h3>
+            <p class="m-sub">■ In your words: the audit</p>
+            <p>We come to the business and measure what's actually there — how work moves,
+               where money leaks, what you're renting and why. No pitch, no demo.
+               Just the ground truth, written down.</p>
+          </div>
+          <div class="ms-block">
+            <p class="label mv">Movement II</p>
+            <h3>The Drawing</h3>
+            <p class="m-sub">■ In your words: the roadmap</p>
+            <p>Then we draft what should exist: what to build, what to kill, where the brand
+               should go next — and in what order. The drawing is a deliverable in its own right.
+               It's worth keeping even if you never hire us again.</p>
+          </div>
+          <div class="ms-block">
+            <p class="label mv">Movement III</p>
+            <h3>The Works</h3>
+            <p class="m-sub">■ In your words: the build</p>
+            <p>We build exactly what the drawing calls for — a system, an automation, a brand,
+               a tool, or something nobody thought to build for you yet. Whatever solves it.
+               Nothing off a menu, nothing you didn't need.</p>
+          </div>
+          <div class="ms-block">
+            <p class="label mv">Movement IV</p>
+            <h3>The Keys</h3>
+            <p class="m-sub">■ In your words: the handover</p>
+            <p>Then we hand over everything — source, infrastructure, data, documentation.
+               Your name on all of it, ours on none of it. If you never call us again,
+               everything keeps working. Most people call again.</p>
+          </div>
+        </div>
+        <div class="ms-draw">
+          <svg id="msSvg" viewBox="0 0 640 640" fill="none" aria-hidden="true">
+            <defs>
+              <clipPath id="msClip"><rect x="150" y="140" width="340" height="340"/></clipPath>
+            </defs>
+            <!-- I · the survey -->
+            <g id="gSurvey">
+              <g stroke="#8B7A5C" stroke-width="1.4">
+                <path class="msd" d="M138 150 H162 M150 138 V162"/>
+                <path class="msd" d="M458 120 H482 M470 108 V132"/>
+                <path class="msd" d="M488 470 H512 M500 458 V482"/>
+                <path class="msd" d="M118 490 H142 M130 478 V502"/>
+              </g>
+              <path class="msd" id="msQuad" d="M150 150 L470 120 L500 470 L130 490 Z"
+                    stroke="#211A12" stroke-width="1.6" stroke-dasharray="7 7"/>
+              <text class="ms-t" id="msC1" x="176" y="146">25.2048 N</text>
+              <text class="ms-t" id="msC2" x="360" y="500">55.2708 E</text>
+              <rect id="msSeed" x="308" y="298" width="16" height="16" fill="#B04A1E"/>
+            </g>
+            <!-- II · the drawing -->
+            <g id="gPlan">
+              <rect class="msd" id="msRect" x="150" y="140" width="340" height="340" stroke="#211A12" stroke-width="1.8"/>
+              <path class="msd" id="msWalls" d="M300 140 V310 M150 310 H490" stroke="#211A12" stroke-width="1.2"/>
+              <g id="msDims" stroke="#8B7A5C" stroke-width="1">
+                <path class="msd" d="M150 108 H490 M150 100 V116 M490 100 V116"/>
+                <path class="msd" d="M522 140 V480 M514 140 H530 M514 480 H530"/>
+              </g>
+              <text class="ms-t" id="msDimT" x="304" y="96">24.0</text>
+            </g>
+            <!-- III · the works -->
+            <g id="gWorks" clip-path="url(#msClip)">
+              <g id="msHatch" stroke="#8B7A5C" stroke-width="1" opacity=".85">
+                <path class="msd" d="M150 190 L200 140"/>
+                <path class="msd" d="M150 240 L250 140"/>
+                <path class="msd" d="M150 290 L300 140"/>
+                <path class="msd" d="M150 340 L350 140"/>
+                <path class="msd" d="M150 390 L400 140"/>
+                <path class="msd" d="M150 440 L450 140"/>
+                <path class="msd" d="M160 480 L490 150"/>
+                <path class="msd" d="M210 480 L490 200"/>
+                <path class="msd" d="M260 480 L490 250"/>
+                <path class="msd" d="M310 480 L490 300"/>
+                <path class="msd" d="M360 480 L490 350"/>
+                <path class="msd" d="M410 480 L490 400"/>
+              </g>
+              <rect id="msCol" x="150" y="390" width="52" height="90" fill="#B04A1E"/>
+            </g>
+            <!-- IV · the keys: the mark emerges -->
+            <g id="gMark">
+              <path class="msd" id="mkA" d="M314 227 H237 V304" stroke="#211A12" stroke-width="19"/>
+              <path class="msd" id="mkB" d="M326 393 H403 V316" stroke="#211A12" stroke-width="19"/>
+              <rect id="mkSq" x="288" y="278" width="64" height="64" fill="#B04A1E"/>
+              <circle id="mkRing" cx="320" cy="310" r="150" stroke="#8B7A5C" stroke-width="1"/>
+            </g>
+          </svg>
+          <div class="ms-annos" aria-hidden="true">
+            <span class="ms-anno is-on">Plot — as found · 14 systems · 9 rented</span>
+            <span class="ms-anno">Proposed works · nothing speculative</span>
+            <span class="ms-anno">In progress · to the drawing, not around it</span>
+            <span class="ms-anno">Handed over · the core, held — by you</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-track" id="mTrack">
+
+      <div class="m-panel">
+        <div class="wrap m-inner">
+          <div class="m-copy">
+            <p class="label mv">Movement I</p>
+            <h3>The Survey</h3>
+            <p class="m-sub">■ In your words: the audit</p>
+            <p>We come to the business and measure what's actually there — how work moves,
+               where money leaks, what you're renting and why. No pitch, no demo.
+               Just the ground truth, written down.</p>
+          </div>
+          <div class="m-ill">
+            <svg viewBox="0 0 340 340" fill="none" aria-hidden="true">
+              <path class="draw" d="M62,84 L262,60 L286,244 L84,274 Z" stroke="#211A12" stroke-width="1.6" stroke-dasharray="6 6"/>
+              <g stroke="#8B7A5C" stroke-width="1.4">
+                <path class="draw" d="M52,84 H72 M62,74 V94"/>
+                <path class="draw" d="M252,60 H272 M262,50 V70"/>
+                <path class="draw" d="M276,244 H296 M286,234 V254"/>
+                <path class="draw" d="M74,274 H94 M84,264 V284"/>
+              </g>
+              <rect class="pop" x="164" y="158" width="16" height="16" fill="#B04A1E"/>
+              <text class="anno" x="62" y="318">Plot — as found · 14 systems · 9 rented</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="m-panel">
+        <div class="wrap m-inner">
+          <div class="m-copy">
+            <p class="label mv">Movement II</p>
+            <h3>The Drawing</h3>
+            <p class="m-sub">■ In your words: the roadmap</p>
+            <p>Then we draft what should exist: what to build, what to kill, where the brand
+               should go next — and in what order. The drawing is a deliverable in its own right.
+               It's worth keeping even if you never hire us again.</p>
+          </div>
+          <div class="m-ill">
+            <svg viewBox="0 0 340 340" fill="none" aria-hidden="true">
+              <rect class="draw" x="70" y="86" width="200" height="176" stroke="#211A12" stroke-width="1.6"/>
+              <path class="draw" d="M70,170 H170 M170,86 V170 M212,170 V262" stroke="#211A12" stroke-width="1.2"/>
+              <g stroke="#8B7A5C" stroke-width="1">
+                <path class="draw" d="M70,64 H270 M70,58 V70 M270,58 V70"/>
+                <path class="draw" d="M292,86 V262 M286,86 H298 M286,262 H298"/>
+              </g>
+              <text class="anno" x="148" y="56">24.0</text>
+              <rect class="pop" x="238" y="196" width="14" height="14" fill="#B04A1E"/>
+              <text class="anno" x="70" y="318">Proposed works · nothing speculative</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="m-panel">
+        <div class="wrap m-inner">
+          <div class="m-copy">
+            <p class="label mv">Movement III</p>
+            <h3>The Works</h3>
+            <p class="m-sub">■ In your words: the build</p>
+            <p>We build exactly what the drawing calls for — a system, an automation, a brand,
+               a tool, or something nobody thought to build for you yet. Whatever solves it.
+               Nothing off a menu, nothing you didn't need.</p>
+          </div>
+          <div class="m-ill">
+            <svg viewBox="0 0 340 340" fill="none" aria-hidden="true">
+              <rect class="draw" x="70" y="86" width="200" height="176" stroke="#211A12" stroke-width="1.6"/>
+              <g stroke="#8B7A5C" stroke-width="1" opacity=".85">
+                <path class="draw" d="M70,110 L94,86 M70,140 L124,86 M70,170 L154,86 M70,200 L184,86 M70,230 L214,86 M70,260 L244,86 M88,262 L270,104 M118,262 L270,134 M148,262 L270,164"/>
+              </g>
+              <rect class="pop" x="70" y="196" width="34" height="66" fill="#B04A1E"/>
+              <text class="anno" x="70" y="318">In progress · to the drawing, not around it</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="m-panel">
+        <div class="wrap m-inner">
+          <div class="m-copy">
+            <p class="label mv">Movement IV</p>
+            <h3>The Keys</h3>
+            <p class="m-sub">■ In your words: the handover</p>
+            <p>Then we hand over everything — source, infrastructure, data, documentation.
+               Your name on all of it, ours on none of it. If you never call us again,
+               everything keeps working. Most people call again.</p>
+          </div>
+          <div class="m-ill">
+            <svg viewBox="0 0 340 340" fill="none" aria-hidden="true">
+              <path class="draw" d="M156,92 H92 V156" stroke="#211A12" stroke-width="15"/>
+              <path class="draw" d="M184,248 H248 V184" stroke="#211A12" stroke-width="15"/>
+              <rect class="pop" x="144" y="144" width="52" height="52" fill="#B04A1E"/>
+              <text class="anno" x="92" y="318">Handed over · the core, held — by you</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== CH 04 · THE COMMISSIONS ========== -->
+  <section class="commissions wrap" id="commissions" data-chapter="04" data-spine="commissions">
+    <p class="label">CH 04 — The Commissions</p>
+    <h2>We build whatever the roadmap calls for. <em>Nothing it doesn't.</em></h2>
+    <p class="c-para">There is no services menu here, because the diagnosis comes first.
+      Sometimes the answer is a system. Sometimes it's an automation, a brand, a website,
+      a tool — often with AI inside, never with AI as the point. What we take on is the problem.</p>
+    <div class="problem-frame">
+      <span class="c3" aria-hidden="true"></span>
+      <p class="label p-count"><span id="pNum">Problem 01</span> / 05 — the kind we take</p>
+      <p class="p-line" id="pLine">A retailer paying for nine tools that don't speak to each other.</p>
+      <p class="label p-hint" id="pHint" role="button" tabindex="0" data-cursor data-label="NEXT PROBLEM">Next problem →</p>
+    </div>
+  </section>
+
+  <!-- ========== CH 05 · THE DEED ========== -->
+  <section class="deed" id="deed" data-chapter="05" data-spine="deed">
+    <div class="wrap">
+      <p class="label">CH 05 — The Deed</p>
+      <h2>What you walk away owning</h2>
+      <div class="d-doc">
+        <div class="seal-slot" id="sealSlot" aria-hidden="true"></div>
+        <div class="d-head">
+          <p class="label">Deed of absolute ownership</p>
+          <p class="label d-no" id="deedNo">No. CH-2026-··· · issued on handover · irrevocable</p>
+        </div>
+
+        <div class="article">
+          <span class="a-no">ART. I</span>
+          <div><h3>The Source</h3><p>Every line of code, every design file, every decision that shaped them. Yours.</p></div>
+          <svg class="a-stamp" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <path d="M46 19.5 H19.5 V46" stroke="#B04A1E" stroke-width="6.5"/>
+            <rect x="37" y="37" width="22" height="22" fill="#B04A1E"/>
+            <path d="M50 76.5 H76.5 V50" stroke="#B04A1E" stroke-width="6.5"/>
+          </svg>
+        </div>
+        <div class="article">
+          <span class="a-no">ART. II</span>
+          <div><h3>The Infrastructure</h3><p>Runs where you say it runs. Moves when you say move. No platform holds it hostage.</p></div>
+          <svg class="a-stamp" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <path d="M46 19.5 H19.5 V46" stroke="#B04A1E" stroke-width="6.5"/>
+            <rect x="37" y="37" width="22" height="22" fill="#B04A1E"/>
+            <path d="M50 76.5 H76.5 V50" stroke="#B04A1E" stroke-width="6.5"/>
+          </svg>
+        </div>
+        <div class="article">
+          <span class="a-no">ART. III</span>
+          <div><h3>The Data</h3><p>Your customers, your numbers, your history — in your buildings, not somebody else's.</p></div>
+          <svg class="a-stamp" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <path d="M46 19.5 H19.5 V46" stroke="#B04A1E" stroke-width="6.5"/>
+            <rect x="37" y="37" width="22" height="22" fill="#B04A1E"/>
+            <path d="M50 76.5 H76.5 V50" stroke="#B04A1E" stroke-width="6.5"/>
+          </svg>
+        </div>
+        <div class="article" style="border-bottom:0">
+          <span class="a-no">ART. IV</span>
+          <div><h3>The Documentation</h3><p>The knowledge to run it without us — independence, written down and handed over.</p></div>
+          <svg class="a-stamp" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <path d="M46 19.5 H19.5 V46" stroke="#B04A1E" stroke-width="6.5"/>
+            <rect x="37" y="37" width="22" height="22" fill="#B04A1E"/>
+            <path d="M50 76.5 H76.5 V50" stroke="#B04A1E" stroke-width="6.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="d-close">
+        <p class="big">
+          <span class="line"><span>No licences.</span></span>
+          <span class="line"><span>No lock-in.</span></span>
+          <span class="line"><span>No <em>landlord.</em></span></span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CH 06 · THE DOOR ========== -->
+  <section class="door wrap" id="door" data-chapter="06" data-spine="door">
+    <p class="label">CH 06 — The Door</p>
+    <h2>Bring us <em>the problem.</em></h2>
+    <p class="d-sub">We'll tell you what it actually is — and hand you the plan.
+      The audit comes first, the tools come last, and the first conversation costs nothing but the hour.</p>
+
+    <figure class="skyline" aria-label="A drafted skyline; one building stands owned">
+      <svg viewBox="0 0 1200 300" fill="none" preserveAspectRatio="xMidYMax meet">
+        <g id="skyBack" stroke="#8B7A5C" stroke-width="1" opacity=".45">
+          <path class="skd" d="M80 290 V210 H122 V290"/>
+          <path class="skd" d="M150 290 V162 H186 V290"/>
+          <path class="skd" d="M330 290 V192 H366 V290"/>
+          <path class="skd" d="M700 290 V182 H738 V290"/>
+          <path class="skd" d="M1088 290 V204 H1128 V290"/>
+        </g>
+        <g id="skyFront" stroke="#211A12" stroke-width="1.5">
+          <path class="skd" d="M240 290 V178 H274 V290 M240 178 L257 162 L274 178"/>
+          <path class="skd" d="M420 290 V222 H446 V192 H472 V290"/>
+          <path class="skd" d="M560 290 L560 202 L575 202 L575 152 L586 152 L586 102 L594 102 L597 62 L600 26 L603 62 L606 102 L614 102 L614 152 L625 152 L625 202 L640 202 L640 290"/>
+          <path class="skd" d="M600 26 V6"/>
+          <path class="skd" d="M760 290 V172 H776 V150 H802 V172 H818 V290"/>
+          <path class="skd" d="M898 290 C898 204 936 174 948 122 L948 290 M948 122 V98"/>
+          <path class="skd" id="skyGround" d="M40 290 H1160" stroke="#8B7A5C" stroke-width="1"/>
+        </g>
+        <g id="skyOwn">
+          <rect x="1000" y="150" width="52" height="140" fill="#B04A1E"/>
+          <path d="M1033 198 H1018 V213" stroke="#F1EADB" stroke-width="3"/>
+          <rect x="1021" y="209" width="10" height="10" fill="#F1EADB"/>
+          <path d="M1019 240 H1034 V225" stroke="#F1EADB" stroke-width="3"/>
+        </g>
+        <text id="skyCap" x="1000" y="135" font-size="10" fill="#B04A1E" letter-spacing="1.6">THE ONE THAT OWNS</text>
+      </svg>
+      <figcaption class="label sk-cap">Two thousand rented skylines · draw one that's yours</figcaption>
+    </figure>
+
+    <div class="cta-hold" id="ctaHold">
+      <span class="ch-br br-tl" aria-hidden="true"></span><span class="ch-br br-tr" aria-hidden="true"></span>
+      <span class="ch-br br-bl" aria-hidden="true"></span><span class="ch-br br-br" aria-hidden="true"></span>
+      <div class="cta-grid">
+        <a class="cta-card" href="mailto:problem@corehold.systems?subject=We%20have%20a%20problem%20for%20you" data-cursor data-label="E-MAIL" data-magnet>
+          <span class="c-label"><span class="label">Write</span><span class="arrow">↗</span></span>
+          <span class="c-main">problem@corehold.systems</span>
+          <span class="c-sub">A paragraph is enough. We'll ask the right questions.</span>
+        </a>
+        <a class="cta-card" href="https://wa.me/971503953988?text=We%20have%20a%20problem%20for%20you." target="_blank" rel="noopener" data-cursor data-label="WHATSAPP" data-magnet>
+          <span class="c-label"><span class="label">Message</span><span class="arrow">↗</span></span>
+          <span class="c-main">+971 50 395 3988</span>
+          <span class="c-sub">WhatsApp — voice note welcome. English or العربية.</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="clocks">
+      <p class="label">DUBAI <span id="clockDxb">--:--</span></p>
+      <p class="label">YOURS <span id="clockLocal">--:--</span></p>
+      <p class="label">Worldwide, from DXB</p>
+    </div>
+
+    <footer class="site-foot">
+      <div class="f-row">
+        <span class="brand">
+          <svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+            <path d="M46 19.5 H19.5 V46" stroke="#B04A1E" stroke-width="6.5"/>
+            <rect x="37" y="37" width="22" height="22" fill="#B04A1E"/>
+            <path d="M50 76.5 H76.5 V50" stroke="#B04A1E" stroke-width="6.5"/>
+          </svg>
+          <span class="label">Corehold — Dubai · worldwide</span>
+        </span>
+        <span class="label" id="deedNoFoot">Deed No. CH-2026-001</span>
+        <span class="label">corehold.systems</span>
+        <span class="label">© 2026 Corehold. Owned, not rented.</span>
+      </div>
+    </footer>
+  </section>
+
+</main>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

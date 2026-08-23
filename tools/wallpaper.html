@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face{font-family:"Fraunces";src:url("assets/fonts/fraunces-latin-standard-normal.woff2") format("woff2-variations");font-weight:100 900}
+  @font-face{font-family:"Spline Sans Mono";src:url("assets/fonts/spline-sans-mono-latin-500-normal.woff2") format("woff2");font-weight:500}
+  *{margin:0;box-sizing:border-box}
+  body{width:1206px;height:2622px;background:#14100B;position:relative;overflow:hidden;
+    font-family:"Fraunces",serif}
+  /* lit ground */
+  .glow{position:absolute;inset:0;
+    background:
+      radial-gradient(90% 46% at 50% 62%, rgba(210,98,42,.075), transparent 62%),
+      radial-gradient(120% 55% at 50% -6%, rgba(239,231,213,.05), transparent 60%)}
+  .grain{position:absolute;inset:0;opacity:.55;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.84 0 0 0 0 0.72 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+  /* surveyor's margin */
+  .spine{position:absolute;left:74px;top:120px;bottom:120px;width:1px;
+    background:repeating-linear-gradient(to bottom,#8B7A5C 0 7px,transparent 7px 16px);opacity:.34}
+  .tick{position:absolute;left:70px;width:9px;height:1px;background:#8B7A5C;opacity:.5}
+  .ruler{position:absolute;right:64px;top:640px;bottom:560px;width:10px;opacity:.3;
+    background:repeating-linear-gradient(to bottom,transparent 0 34px,#8B7A5C 34px 35px)}
+  .mono{font-family:"Spline Sans Mono",monospace;letter-spacing:.3em;color:#8B7A5C}
+  .geo{position:absolute;left:96px;top:668px;font-size:17px;opacity:.75}
+
+  /* the mark + word */
+  .markwrap{position:absolute;top:800px;left:0;right:0;text-align:center}
+  .markwrap svg{width:280px;height:280px}
+  .word{margin-top:44px;color:#EFE7D5;font-weight:600;font-size:56px;letter-spacing:.32em;
+    text-indent:.32em;font-variation-settings:"opsz" 90}
+  .tag{margin-top:22px;font-size:19px;letter-spacing:.34em;color:#A6957A}
+
+  /* the QR plate */
+  .plate{position:absolute;left:50%;transform:translateX(-50%);top:1520px;width:740px;
+    background:#F1EADB;border-radius:34px;padding:56px 56px 42px;text-align:center;
+    box-shadow:0 40px 120px -40px rgba(0,0,0,.8)}
+  .plate::before,.plate::after{content:"";position:absolute;width:44px;height:44px;border:4px solid #D2622A}
+  .plate::before{top:-18px;left:-18px;border-right:0;border-bottom:0}
+  .plate::after{bottom:-18px;right:-18px;border-left:0;border-top:0}
+  .plate img{width:100%;display:block;image-rendering:pixelated}
+  .plate .cap{margin-top:30px;font-size:19px;letter-spacing:.3em;color:#54483A}
+  .plate .cap b{color:#B04A1E;font-weight:500}
+
+  .foot{position:absolute;bottom:150px;left:0;right:0;text-align:center;font-size:18px;
+    letter-spacing:.3em;color:#8B7A5C;line-height:2.4}
+  .foot .name{color:#EFE7D5}
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="spine"></div>
+  <div class="ruler"></div>
+  <span class="tick" style="top:800px"></span>
+  <span class="tick" style="top:1520px"></span>
+  <span class="tick" style="top:2314px"></span>
+  <p class="mono geo">25.2048° N · 55.2708° E — EST. DUBAI</p>
+
+  <div class="markwrap">
+    <svg viewBox="0 0 96 96" fill="none">
+      <path d="M46 19.5 H19.5 V46" stroke="#D2622A" stroke-width="6.5"/>
+      <rect x="37" y="37" width="22" height="22" fill="#D2622A"/>
+      <path d="M50 76.5 H76.5 V50" stroke="#D2622A" stroke-width="6.5"/>
+    </svg>
+    <div class="word">COREHOLD</div>
+    <div class="mono tag">OWN WHAT YOU RUN ON</div>
+  </div>
+
+  <div class="plate">
+    <img src="assets/qr-card.png" alt="">
+    <p class="mono cap"><b>SCAN</b> — BRING US THE PROBLEM</p>
+  </div>
+
+  <p class="mono foot">
+    <span class="name">GHASSAN ADIL — FOUNDER</span><br>
+    +971 50 395 3988 · COREHOLD.SYSTEMS
+  </p>
+  <div class="grain"></div>
+</body>
+</html>

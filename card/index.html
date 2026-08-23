@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ghassan Adil — Corehold</title>
+<meta name="description" content="Ghassan Adil, founder of Corehold — a Dubai studio for businesses that would rather own the system they run on than rent it.">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<meta property="og:title" content="Ghassan Adil — Corehold">
+<meta property="og:description" content="Bring us the problem. We'll tell you what it actually is.">
+<meta property="og:image" content="https://www.corehold.systems/assets/og.png">
+<meta name="theme-color" content="#17120C">
+<style>
+  @font-face{font-family:"Fraunces";src:url("../assets/fonts/fraunces-latin-standard-normal.woff2") format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap}
+  @font-face{font-family:"Fraunces";src:url("../assets/fonts/fraunces-latin-standard-italic.woff2") format("woff2-variations");font-weight:100 900;font-style:italic;font-display:swap}
+  @font-face{font-family:"Spline Sans Mono";src:url("../assets/fonts/spline-sans-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Spline Sans Mono";src:url("../assets/fonts/spline-sans-mono-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+  :root{
+    --ink:#17120C; --ink-2:#211A12; --bone:#EFE7D5; --khaki:#A6957A;
+    --line:rgba(239,231,213,.16); --oxide:#D2622A; --oxide-deep:#B04A1E;
+    --serif:"Fraunces",Georgia,serif; --mono:"Spline Sans Mono",Consolas,monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--ink);color:var(--bone);font-family:var(--serif);
+    font-optical-sizing:auto;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+    background:radial-gradient(120% 75% at 50% 0%, rgba(239,231,213,.06), transparent 60%);
+    animation:breathe 12s ease-in-out infinite alternate}
+  @keyframes breathe{from{opacity:.6}to{opacity:1}}
+  body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.9 0 0 0 0 0.85 0 0 0 0 0.75 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .page{position:relative;z-index:2;max-width:520px;margin:0 auto;
+    padding:max(20px,env(safe-area-inset-top)) 22px 40px}
+  a{color:inherit;text-decoration:none}
+  :focus-visible{outline:2px solid var(--oxide);outline-offset:4px}
+  .label{font-family:var(--mono);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--khaki)}
+
+  /* entrance */
+  @media (prefers-reduced-motion: no-preference){
+    .up{opacity:0;transform:translateY(18px);animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
+    .d1{animation-delay:.1s}.d2{animation-delay:.22s}.d3{animation-delay:.36s}
+    .d4{animation-delay:.5s}.d5{animation-delay:.64s}.d6{animation-delay:.8s}
+    @keyframes up{to{opacity:1;transform:none}}
+  }
+
+  header{display:flex;justify-content:space-between;align-items:center;padding:8px 0 26px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand svg{width:26px;height:26px}
+  .brand b{font-weight:600;letter-spacing:.24em;font-size:.86rem;text-transform:uppercase;
+    font-variation-settings:"opsz" 60}
+
+  /* portrait, held by the brackets */
+  .holder{position:relative;margin:6px auto 0;width:min(78vw,340px)}
+  .holder::before,.holder::after{content:"";position:absolute;width:26px;height:26px;
+    border:solid var(--oxide);z-index:3}
+  .holder::before{top:-11px;left:-11px;border-width:2.5px 0 0 2.5px}
+  .holder::after{bottom:-11px;right:-11px;border-width:0 2.5px 2.5px 0}
+  .holder img{display:block;width:100%;height:auto;filter:saturate(.82) contrast(1.04);
+    border:1px solid var(--line)}
+  .holder .geo{position:absolute;right:-8px;top:50%;transform:rotate(90deg) translateX(50%);
+    transform-origin:right center;font-family:var(--mono);font-size:.52rem;letter-spacing:.3em;
+    color:var(--khaki);opacity:.7;white-space:nowrap}
+
+  .id{text-align:center;margin-top:26px}
+  h1{margin:0;font-weight:420;font-variation-settings:"opsz" 144;letter-spacing:-.015em;
+    font-size:clamp(2.1rem,9.5vw,2.8rem);line-height:1.05}
+  .role{margin-top:10px}
+  .credo{margin:22px auto 0;font-weight:380;font-variation-settings:"opsz" 110;
+    font-size:clamp(1.35rem,5.6vw,1.6rem);line-height:1.35;color:var(--bone);max-width:22ch;
+    letter-spacing:-.01em}
+  .credo em{color:var(--oxide);font-style:italic}
+
+  .rule{border:0;border-top:1px solid var(--line);margin:30px 0}
+
+  /* actions */
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .act{border:1px solid var(--line);padding:16px 16px 14px;display:block;position:relative;
+    transition:border-color .3s,background .3s,transform .15s}
+  .act:active{transform:translateY(1px)}
+  .act:hover{border-color:var(--oxide)}
+  .act .k{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .act .arrow{font-family:var(--mono);color:var(--oxide);font-size:.8rem}
+  .act .v{font-weight:520;font-variation-settings:"opsz" 70;font-size:1.02rem;line-height:1.25;
+    overflow-wrap:anywhere}
+  .act.save{grid-column:1 / -1;background:var(--oxide);border-color:var(--oxide);color:var(--ink)}
+  .act.save .label,.act.save .arrow{color:rgba(23,18,12,.75)}
+  .act.save .v{font-size:1.15rem;font-weight:600}
+  .act.site,.act.write{grid-column:1 / -1}
+
+  footer{margin-top:34px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .seal{width:64px;height:64px;color:var(--oxide);flex:none}
+  @media (prefers-reduced-motion: no-preference){ .seal svg{animation:spin 26s linear infinite} }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .seal-t{font-family:var(--mono);font-size:9.2px;letter-spacing:.16em;fill:currentColor}
+  .foot-lines{text-align:right;line-height:2}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="up d1">
+    <a class="brand" href="https://www.corehold.systems">
+      <svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+        <path d="M46 19.5 H19.5 V46" stroke="#D2622A" stroke-width="6.5"/>
+        <rect x="37" y="37" width="22" height="22" fill="#D2622A"/>
+        <path d="M50 76.5 H76.5 V50" stroke="#D2622A" stroke-width="6.5"/>
+      </svg>
+      <b>Corehold</b>
+    </a>
+    <span class="label">Dubai · Worldwide</span>
+  </header>
+
+  <div class="holder up d2">
+    <img src="../assets/ghassan.jpg" alt="Ghassan Adil, founder of Corehold" width="900" height="1100">
+    <span class="geo">25.2048° N · 55.2708° E</span>
+  </div>
+
+  <div class="id">
+    <h1 class="up d3">Ghassan Adil</h1>
+    <p class="label role up d3">Founder — Corehold</p>
+    <p class="credo up d4">Most businesses are tenants in their own operation. <em>We make owners.</em></p>
+  </div>
+
+  <hr class="rule up d4">
+
+  <nav class="acts" aria-label="Contact">
+    <a class="act save up d4" href="ghassan.vcf" download>
+      <span class="k"><span class="label">One tap</span><span class="arrow">↓</span></span>
+      <span class="v">Save my contact</span>
+    </a>
+    <a class="act up d5" href="https://wa.me/971503953988?text=We%20have%20a%20problem%20for%20you.">
+      <span class="k"><span class="label">WhatsApp</span><span class="arrow">↗</span></span>
+      <span class="v">Message me</span>
+    </a>
+    <a class="act up d5" href="tel:+971503953988">
+      <span class="k"><span class="label">Direct</span><span class="arrow">↗</span></span>
+      <span class="v">+971 50 395 3988</span>
+    </a>
+    <a class="act write up d5" href="mailto:problem@corehold.systems?subject=We%20have%20a%20problem%20for%20you">
+      <span class="k"><span class="label">Write</span><span class="arrow">↗</span></span>
+      <span class="v">problem@corehold.systems</span>
+    </a>
+    <a class="act up d5" href="https://www.corehold.systems">
+      <span class="k"><span class="label">The studio</span><span class="arrow">↗</span></span>
+      <span class="v">corehold.systems</span>
+    </a>
+    <a class="act site up d6" href="https://www.corehold.systems#tenancy">
+      <span class="k"><span class="label">Start here</span><span class="arrow">↗</span></span>
+      <span class="v">Count what your business rents — it's more than you think.</span>
+    </a>
+  </nav>
+
+  <footer class="up d6">
+    <span class="seal" aria-hidden="true">
+      <svg viewBox="0 0 120 120" fill="none">
+        <circle cx="60" cy="60" r="57" stroke="currentColor" stroke-width="1.2"/>
+        <circle cx="60" cy="60" r="33" stroke="currentColor" stroke-width="0.8" opacity=".5"/>
+        <defs><path id="arc" d="M60 60 m -45 0 a 45 45 0 1 1 90 0 a 45 45 0 1 1 -90 0"/></defs>
+        <text class="seal-t"><textPath href="#arc">COREHOLD · DUBAI · OWNED NOT RENTED ·</textPath></text>
+        <g>
+          <path d="M64 44.5 H49.5 V59" stroke="currentColor" stroke-width="3.4"/>
+          <rect x="55" y="55" width="10" height="10" fill="currentColor"/>
+          <path d="M56 75.5 H70.5 V61" stroke="currentColor" stroke-width="3.4"/>
+        </g>
+      </svg>
+    </span>
+    <div class="foot-lines">
+      <span class="label">Audit · Roadmap · Build · Handover</span><br>
+      <span class="label">No licences · No lock-in · No landlord</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
